@@ -1,0 +1,91 @@
+[tool.poetry]
+name = "siatl"
+version = "0.1.0"
+description = "An Embarrassingly Simple Approach for Transfer Learning from Pretrained Language Models"
+authors = ["Alexandra Chronopoulou", "Christos Baziotis", "Alexandros Potamianos"]
+readme = "README.md"
+packages = [{include = "logger"}, {include = "models"}, {include = "modules"}, {include = "utils"}]
+
+[tool.poetry.dependencies]
+python = "^3.9"
+matplotlib = "^3.1.0"
+nltk = "^3.6.5"
+numpy = "^1.22.0"
+Pillow = ">=6.2.2"
+PyYAML = "^6.0"
+requests = "^2.22.0"
+scikit-learn = "^1.0.0"
+scipy = "^1.3.0"
+tabulate = "^0.8.3"
+termcolor = "^1.1.0"
+torch = "^2.0.0"
+tqdm = "^4.32.1"
+ujson = "^5.4.0"
+urllib3 = "^1.26.5"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.11.0"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--verbose",
+    "--cov=logger",
+    "--cov=models", 
+    "--cov=modules",
+    "--cov=utils",
+    "--cov-report=term-missing",
+    "--cov-report=html:htmlcov",
+    "--cov-report=xml:coverage.xml",
+    "--cov-fail-under=80"
+]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests", 
+    "slow: Slow tests that may take longer to run"
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning"
+]
+
+[tool.coverage.run]
+source = ["logger", "models", "modules", "utils"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+    "*/.*",
+    "setup.py",
+    "sys_config.py"
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:"
+]
+show_missing = true
+precision = 2
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.xml]
+output = "coverage.xml"
